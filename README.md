@@ -1,8 +1,8 @@
-# Pengenalan Pola Karakter pada Data Password Berbasis ASCII dan Unicode
+# Mini Proyek Pengenalan Pola: Klasifikasi dan Ekstraksi Pola Password (Teks)
 
 Repository ini berisi kode program, hasil pengujian, dan catatan bahan laporan serta PPT untuk Mini Proyek Mata Kuliah Pengenalan Pola (Program Studi Informatika, UTY, Dosen Pengampu: Ledy Elsera Astrianty, S.Kom., M.Kom.).
 
-Semua angka, tabel, dan grafik sudah dikumpulkan di file ini dan di folder `experiment/output/`. Jadi tidak perlu running ulang dari awal kecuali mau cek sendiri atau ambil screenshot tambahan.
+Buat teman-teman yang kebagian nulis laporan atau bikin slide presentasi, semua angka, tabel, dan grafik sudah dikumpulkan di file ini dan di folder `experiment/output/`. Jadi tidak perlu running ulang dari awal kecuali mau cek sendiri atau ambil screenshot tambahan.
 
 ## Isi Folder
 
@@ -13,7 +13,8 @@ mini-proyek-pola-password/
 ├── requirements.txt                    # Library yang perlu di-install
 ├── .gitignore                          # File/folder yang diabaikan Git
 ├── README.md                           # Catatan proyek ini (bahan laporan & PPT)
-├── data/                               # Lokasi taruh file dataset SecLists (.txt)
+├── data/
+│   └── README.md                       # Lokasi taruh file dataset SecLists (.txt)
 └── experiment/
     ├── run_experiment.py               # Skrip eksperimen lengkap (4 parameter + grafik)
     └── output/
@@ -82,8 +83,8 @@ Di panduan proyek, kita boleh memilih representasi kode ASCII/Unicode atau Regex
 
 ## 3. Dataset / Sumber Data (Bahan Bab 2 & Slide 4)
 
-- Sumber: dataset publik **SecLists (Common Credentials)**, file `10-million-password-list-top-1000000.txt`.
-- Tautan publik: https://github.com/danielmiessler/SecLists/blob/master/Passwords/Common-Credentials/10-million-password-list-top-1000000.txt
+- Sumber: dataset publik **(Common Credentials)**, file `10-million-password-list.txt`.
+- Tautan publik: https://github.com/Tok3n-git/Wordlists/blob/main/10-million-password-list-top-1000000.txt
 - Format dan ukuran asli: file teks `.txt` (UTF-8, 1 password per baris) dengan total **999.998 baris**.
 
 Jumlah sampel yang dipakai di pengujian dibagi dua:
