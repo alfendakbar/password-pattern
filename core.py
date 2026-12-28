@@ -29,9 +29,9 @@ LOOKALIKE_NOTES = {
 def find_dataset_path() -> Path | None:
     """Mencari file dataset SecLists di folder /data atau lokasi sekitar proyek."""
     kandidat = [
-        ROOT_DIR / "data" / "10-million-password-list.txt",
-        ROOT_DIR / "10-million-password-list.txt",
-        ROOT_DIR.parent / "10-million-password-list.txt",
+        ROOT_DIR / "data" / "10-million-password-list-top-1000000.txt",
+        ROOT_DIR / "10-million-password-list-top-1000000.txt",
+        ROOT_DIR.parent / "10-million-password-list-top-1000000.txt",
     ]
     return next((p for p in kandidat if p.exists()), None)
 

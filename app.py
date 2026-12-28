@@ -150,8 +150,8 @@ def analyze_password_pattern(raw_text: str) -> dict:
 def load_dataset_pool() -> dict:
     """Memuat sampel password sopan & bervariasi dari dataset lokal SecLists."""
     kandidat_path = [
-        Path("../10-million-password-list.txt"),
-        Path("10-million-password-list.txt"),
+        Path("../10-million-password-list-top-1000000.txt"),
+        Path("10-million-password-list-top-1000000.txt"),
     ]
     file_path = next((p for p in kandidat_path if p.exists()), None)
 

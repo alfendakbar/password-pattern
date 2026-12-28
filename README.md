@@ -83,7 +83,7 @@ Di panduan proyek, kita boleh memilih representasi kode ASCII/Unicode atau Regex
 
 ## 3. Dataset / Sumber Data (Bahan Bab 2 & Slide 4)
 
-- Sumber: dataset publik **(Common Credentials)**, file `10-million-password-list.txt`.
+- Sumber: dataset publik **(Common Credentials)**, file `10-million-password-list-top-1000000.txt`.
 - Tautan publik: https://github.com/Tok3n-git/Wordlists/blob/main/10-million-password-list-top-1000000.txt
 - Format dan ukuran asli: file teks `.txt` (UTF-8, 1 password per baris) dengan total **999.998 baris**.
 
