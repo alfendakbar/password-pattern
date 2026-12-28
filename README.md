@@ -186,7 +186,7 @@ Perbaikannya untuk pengembangan ke depan (bisa dimasukkan ke Saran Bab 6) cukup 
    ```bash
    python experiment/run_experiment.py
    ```
-4. Jalankan web antarmuka untuk demo live di kelas:
+4. Jalankan web antarmuka untuk demo aplikasinya:
    ```bash
    streamlit run app.py
    ```
