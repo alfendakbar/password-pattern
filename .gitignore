@@ -1,0 +1,20 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Dataset berukuran besar (unduh manual sesuai data/README.md)
+data/*.txt
+data/*.csv
+
+# IDE dan OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

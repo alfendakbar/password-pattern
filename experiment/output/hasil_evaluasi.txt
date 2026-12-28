@@ -1,0 +1,84 @@
+[OK] Dataset: 10-million-password-list-top-1000000.txt (SecLists)
+[OK] Total baris dataset: 999,998 password
+
+================================================================================================
+1. DISTRIBUSI POLA PADA 10,000 PASSWORD PUBLIK (PURE ASCII/UNICODE)
+================================================================================================
+Kategori Pola                |   Jumlah | Persentase
+------------------------------------------------------
+Huruf Saja                   |    7,176 |     71.76%
+Angka Saja                   |    1,982 |     19.82%
+Campuran (Huruf & Angka)     |      830 |      8.30%
+Campuran dengan Simbol       |        8 |      0.08%
+Simbol Saja                  |        4 |      0.04%
+
+================================================================================================
+2. SAMPEL BERSIH EKSTRAKSI POLA PASSWORD (UNTUK BUKTI VISUAL BAB 4)
+================================================================================================
+Input              | Kategori Pola             | Huruf        | Angka      | Simbol   | Komposisi
+------------------------------------------------------------------------------------------------
+'qwerty'           | Huruf Saja                | qwerty       | -          | -        | 100% H | 0% A | 0% S
+'dragon'           | Huruf Saja                | dragon       | -          | -        | 100% H | 0% A | 0% S
+'123456'           | Angka Saja                | -            | 123456     | -        | 0% H | 100% A | 0% S
+'12345678'         | Angka Saja                | -            | 12345678   | -        | 0% H | 100% A | 0% S
+'abc123'           | Campuran (Huruf & Angka)  | abc          | 123        | -        | 50% H | 50% A | 0% S
+'1qaz2wsx'         | Campuran (Huruf & Angka)  | qazwsx       | 12         | -        | 75% H | 25% A | 0% S
+'0.0.000'          | Campuran dengan Simbol    | -            | 00000      | ..       | 0% H | 71% A | 29% S
+'0.0.0.000'        | Campuran dengan Simbol    | -            | 000000     | ...      | 0% H | 67% A | 33% S
+'*****'            | Simbol Saja               | -            | -          | *****    | 0% H | 0% A | 100% S
+'??????'           | Simbol Saja               | -            | -          | ??????   | 0% H | 0% A | 100% S
+
+================================================================================================
+3. UJI KARAKTER TUNGGAL, KARAKTER MIRIP (O vs 0, l vs 1), DAN STRING KOSONG
+================================================================================================
+Input      | Kode ASCII/Unicode     | Prediksi         | Catatan
+------------------------------------------------------------------------------------------------
+'O'        | Dec: 79 | U+004F       | Huruf            | Huruf kapital 'O' (ASCII 79), sering tertukar dengan angka '0' (ASCII 48).
+'0'        | Dec: 48 | U+0030       | Angka            | Angka nol '0' (ASCII 48), sering tertukar dengan huruf 'O' (ASCII 79).
+'l'        | Dec: 108 | U+006C      | Huruf            | Huruf kecil 'l' (ASCII 108), mirip dengan angka '1' (ASCII 49) dan huruf 'I' (ASCII 73).
+'1'        | Dec: 49 | U+0031       | Angka            | Angka satu '1' (ASCII 49), mirip dengan huruf 'l' (ASCII 108) dan huruf 'I' (ASCII 73).
+'I'        | Dec: 73 | U+0049       | Huruf            | Huruf kapital 'I' (ASCII 73), mirip dengan huruf 'l' (ASCII 108) dan angka '1' (ASCII 49).
+'@'        | Dec: 64 | U+0040       | Simbol           | Karakter tunggal valid (mode UNICODE).
+' A '      | Dec: 65 | U+0041       | Huruf            | Karakter tunggal valid (mode UNICODE).
+'\t7\n'    | Dec: 55 | U+0037       | Angka            | Karakter tunggal valid (mode UNICODE).
+''         | -                      | Invalid_Kosong   | String kosong atau hanya berisi whitespace (spasi/tab/enter).
+'   '      | -                      | Invalid_Kosong   | String kosong atau hanya berisi whitespace (spasi/tab/enter).
+'O0'       | U+004F, U+0030         | Invalid_Panjang  | Panjang = 2 karakter (validasi karakter tunggal butuh tepat 1 karakter).
+'\u041e'   | Dec: 1054 | U+041E     | Huruf            | Homoglyph: ini huruf Sirilik 'О' (U+041E), bukan huruf Latin 'O' (U+004F).
+
+================================================================================================
+4. PERBANDINGAN PENGARUH PARAMETER (46 SAMPEL UJI KARAKTER)
+================================================================================================
+Konfigurasi Parameter                      |  Accuracy | Precision |    Recall |  F1-Score |   Gagal
+------------------------------------------------------------------------------------------------
+1. ASCII + Tanpa Strip Whitespace          |    76.09% |    80.31% |    75.26% |    70.51% | 11/46
+2. ASCII + Strip Whitespace                |    86.96% |    88.86% |    93.68% |    89.68% |  6/46
+3. Unicode + Tanpa Strip Whitespace        |    86.96% |    88.00% |    80.52% |    78.19% |  6/46
+4. Unicode + Strip Whitespace (Optimal)    |    97.83% |    96.00% |    98.95% |    97.24% |  1/46
+
+================================================================================================
+5. METRIK EVALUASI PER KELAS - KONFIGURASI OPTIMAL (Unicode + Strip Whitespace)
+================================================================================================
+Kelas              |  Precision |     Recall |   F1-Score |  Support
+--------------------------------------------------------------------
+Huruf              |    100.00% |     94.74% |     97.30% |       19
+Angka              |    100.00% |    100.00% |    100.00% |       11
+Simbol             |    100.00% |    100.00% |    100.00% |        9
+Invalid_Kosong     |    100.00% |    100.00% |    100.00% |        3
+Invalid_Panjang    |     80.00% |    100.00% |     88.89% |        4
+--------------------------------------------------------------------
+Macro Average      |     96.00% |     98.95% |     97.24% |       46
+
+CONFUSION MATRIX (Baris = Label Asli, Kolom = Prediksi):
+Asli \ Pred      |      Huruf |      Angka |     Simbol | Invalid_Ko | Invalid_Pa
+---------------------------------------------------------------------------------
+Huruf            |         18 |          0 |          0 |          0 |          1
+Angka            |          0 |         11 |          0 |          0 |          0
+Simbol           |          0 |          0 |          9 |          0 |          0
+Invalid_Kosong   |          0 |          0 |          0 |          3 |          0
+Invalid_Panjang  |          0 |          0 |          0 |          0 |          4
+
+================================================================================================
+6. ANALISIS KESALAHAN (ERROR ANALYSIS - SAMPEL GAGAL PADA MODE OPTIMAL)
+================================================================================================
+- Input: 'e\u0301' (tampak sebagai 'é') | Asli: Huruf | Prediksi: Invalid_Panjang | Kode: U+0065, U+0301 | Info: Edge Case: Combining char NFD ('e' + aksen)
