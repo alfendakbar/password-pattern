@@ -181,7 +181,7 @@ Perbaikannya untuk pengembangan ke depan (bisa dimasukkan ke Saran Bab 6) cukup 
    ```bash
    pip install -r requirements.txt
    ```
-2. Taruh file dataset `10-million-password-list-top-1000000.txt` ke dalam folder `data/`.
+2. Taruh file dataset `10-million-password-list.txt` ke dalam folder `data/`.
 3. Jalankan ulang eksperimen (opsional, karena hasilnya sudah ada di `experiment/output/`):
    ```bash
    python experiment/run_experiment.py
