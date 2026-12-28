@@ -175,7 +175,7 @@ Perbaikannya untuk pengembangan ke depan (bisa dimasukkan ke Saran Bab 6) cukup 
 
 ---
 
-## 5. Cara Menjalankan di Lokal (Laptop / Antigravity)
+## 5. Cara Menjalankannya
 
 1. Install dependensi:
    ```bash
@@ -192,7 +192,6 @@ Perbaikannya untuk pengembangan ke depan (bisa dimasukkan ke Saran Bab 6) cukup 
    ```
 
 ### Skenario Demo Live (Slide 6)
-Pas maju presentasi, buka aplikasi Streamlit lalu uji berurutan 4 hal ini biar semua poin rubrik kelihatan:
 1. Klik **Generate Random Password** 2-3 kali lalu klik **Cek Pola** untuk menunjukkan ekstraksi huruf, angka, dan simbol dari dataset nyata.
 2. Buka **Sampel Cepat Edge Cases**, klik `'O'` lalu `'0'` (atau `'l'` dan `'1'`) supaya dosen melihat perbedaan kode desimal `Dec: 79` vs `Dec: 48`.
 3. Klik `' O '` dan **Kosong** (`'   '`) untuk membuktikan praproses whitespace dan penanganan string kosong tidak bikin program error.
