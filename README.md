@@ -1,8 +1,8 @@
-# Mini Proyek Pengenalan Pola: Klasifikasi dan Ekstraksi Pola Password (Teks)
+# Pengenalan Pola Karakter pada Data Password Berbasis ASCII dan Unicode
 
-Repository ini berisi kode program, hasil pengujian, dan catatan bahan laporan serta PPT untuk Mini Proyek Mata Kuliah Pengenalan Pola (Program Studi Informatika, UTY, Dosen Pengampu: Ledy Elsera Astrianty, S.Kom., M.Kom.).
+Repository ini berisi kode program, hasil pengujian, dan catatan bahan laporan serta PPT untuk Mini Proyek Mata Kuliah Pengenalan Pola
 
-Buat teman-teman yang kebagian nulis laporan atau bikin slide presentasi, semua angka, tabel, dan grafik sudah dikumpulkan di file ini dan di folder `experiment/output/`. Jadi tidak perlu running ulang dari awal kecuali mau cek sendiri atau ambil screenshot tambahan.
+Semua angka, tabel, dan grafik sudah dikumpulkan di file ini dan di folder `experiment/output/`. Jadi tidak perlu running ulang dari awal kecuali mau cek sendiri atau ambil screenshot tambahan.
 
 ## Isi Folder
 
